@@ -4,7 +4,9 @@
   "private": true,
   "scripts": {
     "serve": "vue-cli-service serve",
-    "build": "vue-cli-service build"
+    "build": "vue-cli-service build",
+    "serve:openssl17": "node --openssl-legacy-provider ./node_modules/@vue/cli-service/bin/vue-cli-service.js serve",
+    "build:openssl17": "node --openssl-legacy-provider ./node_modules/@vue/cli-service/bin/vue-cli-service.js build"
   },
   "dependencies": {
     "@element-plus/icons-vue": "^0.2.7",
