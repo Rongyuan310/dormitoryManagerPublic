@@ -4,6 +4,7 @@ import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.example.springboot.entity.Check;
+import com.example.springboot.entity.DormRoom;
 import com.example.springboot.mapper.CheckMapper;
 import com.example.springboot.service.CheckService;
 import org.apache.commons.lang.StringUtils;
@@ -71,4 +72,14 @@ public class CheckServiceImpl extends ServiceImpl<CheckMapper, Check> implements
         DateFormat df = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
         return df.format(myDate);
     }
+
+    @Override
+    public Page<Check> findByIdPage(Integer pageNum, Integer pageSize, Integer dormRoomId) {
+        Page<Check> page = new Page<>(pageNum, pageSize);
+        QueryWrapper<Check> qw = new QueryWrapper<>();
+        if (dormRoomId != null) {
+            qw.eq("roomid", dormRoomId);
+        }
+        return checkMapper.selectPage(page, qw);
+    } 
 }

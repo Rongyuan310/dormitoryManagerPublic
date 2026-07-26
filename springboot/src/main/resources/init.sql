@@ -217,3 +217,22 @@ CREATE TABLE `visitor` (
   `content`     VARCHAR(255) DEFAULT NULL COMMENT '访问事由',
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='访客表';
+
+
+-- =============================================
+-- 14. 失物招领表
+-- =============================================
+DROP TABLE IF EXISTS `lost_found`;
+CREATE TABLE `lost_found` (
+  `id`          INT NOT NULL AUTO_INCREMENT COMMENT '主键ID',
+  `item_name`   VARCHAR(100) NOT NULL COMMENT '物品名称',
+  `type`        VARCHAR(20)  NOT NULL COMMENT '类型：lost-失物, found-招领',
+  `description` VARCHAR(500) DEFAULT NULL COMMENT '物品描述',
+  `location`    VARCHAR(200) DEFAULT NULL COMMENT '拾到/遗失地点',
+  `username`    VARCHAR(50)  NOT NULL COMMENT '登记人账号',
+  `real_name`   VARCHAR(50)  DEFAULT NULL COMMENT '登记人姓名',
+  `phone`       VARCHAR(20)  DEFAULT NULL COMMENT '联系电话',
+  `status`      VARCHAR(20)  DEFAULT 'pending' COMMENT '状态：pending-待处理, claimed-已认领, closed-已关闭',
+  `create_time` VARCHAR(50)  DEFAULT NULL COMMENT '登记时间',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='失物招领表';

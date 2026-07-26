@@ -3,6 +3,7 @@ package com.example.springboot.service;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.IService;
 import com.example.springboot.entity.Check;
+import com.example.springboot.entity.DormRoom;
 import com.example.springboot.entity.Water;
 
 public interface CheckService extends IService<Check> {
@@ -21,4 +22,6 @@ public interface CheckService extends IService<Check> {
 
     //删除订单
     int deleteOrder(Integer id);
+
+    Page<Check> findByIdPage(Integer pageNum, Integer pageSize, Integer dormRoomId);
 }

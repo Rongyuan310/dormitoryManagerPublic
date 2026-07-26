@@ -63,7 +63,7 @@ public class CheckController {
             DormRoom dormRoom = dormRoomService.judgeHadBed(username);
             dormRoomId = Optional.ofNullable(dormRoom).orElse(new DormRoom()).getDormRoomId();
         }
-        Page page = checkService.find(pageNum, pageSize, search, date1, date2,dormRoomId);
+        Page<Check> page = checkService.find(pageNum, pageSize, search, date1, date2,dormRoomId);
         if (page != null) {
             return Result.success(page);
         } else {
@@ -93,5 +93,15 @@ public class CheckController {
             return Result.error("-1", "删除失败");
         }
     }
+    @GetMapping("/findById/{dormRoomId}")
+    public Result<?> findById(@RequestParam(defaultValue = "1") Integer pageNum,
+        @RequestParam(defaultValue = "10") Integer pageSize, @PathVariable Integer dormRoomId) {
+        Page<Check> page = checkService.findByIdPage(pageNum, pageSize, dormRoomId);
+        if (page != null) {
+            return Result.success(page);
+        } else {
+            return Result.error("-1", "查询失败");
+        }
 
+    }
 }
