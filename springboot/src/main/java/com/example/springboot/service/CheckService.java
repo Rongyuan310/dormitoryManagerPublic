@@ -12,7 +12,8 @@ public interface CheckService extends IService<Check> {
     //新增订单
     int addNewOrder(Check check);
     int updateNewOrder(Check check);
-
+    int addNewOrderWithValidation(Check check);
+    int updateNewOrderWithValidation(Check check);
     //查询
     Page find(Integer pageNum, Integer pageSize, String search, String date1, String date2, Integer dormRoomId);
 
@@ -24,4 +25,10 @@ public interface CheckService extends IService<Check> {
     int deleteOrder(Integer id);
 
     Page<Check> findByIdPage(Integer pageNum, Integer pageSize, Integer dormRoomId);
+
+    //按日期范围删除
+    int deleteByDateRange(String startDate, String endDate);
+
+    //按日期范围分页查询
+    Page<Check> findByRange(Integer pageNum, Integer pageSize, String startDate, String endDate);
 }

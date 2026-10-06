@@ -40,12 +40,42 @@ public class CheckController {
             return Result.error("-1", "添加失败");
         }
     }
+    @PostMapping("/addWithValidation")
+    public Result<?> addWithValidation(HttpSession session, @RequestBody Check check) {
+        String username = ((JSONObject)JSON.toJSON(session.getAttribute("User"))).getString("username");
+
+        check.setOperatorName(username);
+        check.setDate(new SimpleDateFormat("yyyy-MM-dd HH:mm:ss").format(new Date()));
+        
+        int i = checkService.addNewOrderWithValidation(check);
+        if (i == 1) {
+            return Result.success();
+        } else if (i == -1) {
+            return Result.error("-1", "评分等级无效");
+        } else if (i == -2) {
+            return Result.error("-1", "该宿舍今天已有检查记录，不能重复添加");
+        } else {
+            return Result.error("-1", "添加失败");
+        }
+    }
 
     @PutMapping("/update")
     public Result<?> update(@RequestBody Check check) {
         int i = checkService.updateNewOrder(check);
         if (i == 1) {
             return Result.success();
+        } else {
+            return Result.error("-1", "更新失败");
+        }
+    }
+
+    @PutMapping("/updateWithValidation")
+    public Result<?> updateWithValidation(@RequestBody Check check) {
+        int i = checkService.updateNewOrderWithValidation(check);
+        if (i == 1) {
+            return Result.success();
+        } else if (i == -3) {
+            return Result.error("-3", "评分等级无效");
         } else {
             return Result.error("-1", "更新失败");
         }
@@ -93,15 +123,38 @@ public class CheckController {
             return Result.error("-1", "删除失败");
         }
     }
-    @GetMapping("/findById/{dormRoomId}")
-    public Result<?> findById(@RequestParam(defaultValue = "1") Integer pageNum,
-        @RequestParam(defaultValue = "10") Integer pageSize, @PathVariable Integer dormRoomId) {
+    @GetMapping("/findByRoomId")
+    public Result<?> findByRoomId(@RequestParam(defaultValue = "1") Integer pageNum,
+        @RequestParam(defaultValue = "10") Integer pageSize, @RequestParam(required = false) Integer dormRoomId) {
         Page<Check> page = checkService.findByIdPage(pageNum, pageSize, dormRoomId);
         if (page != null) {
             return Result.success(page);
         } else {
             return Result.error("-1", "查询失败");
         }
+    }
 
+    /**
+     * 按日期范围删除，返回删除条数
+     */
+    @DeleteMapping("/deleteByDateRange")
+    public Result<?> deleteByDateRange(@RequestParam String startDate, @RequestParam String endDate) {
+        int i = checkService.deleteByDateRange(startDate, endDate);
+        return Result.success(i);
+    }
+
+    /**
+     * 按日期范围分页查询
+     */
+    @GetMapping("/findByRange")
+    public Result<?> findByRange(@RequestParam(defaultValue = "1") Integer pageNum,
+        @RequestParam(defaultValue = "10") Integer pageSize,
+        @RequestParam String startDate, @RequestParam String endDate) {
+        Page<Check> page = checkService.findByRange(pageNum, pageSize, startDate, endDate);
+        if (page != null) {
+            return Result.success(page);
+        } else {
+            return Result.error("-1", "查询失败");
+        }
     }
 }

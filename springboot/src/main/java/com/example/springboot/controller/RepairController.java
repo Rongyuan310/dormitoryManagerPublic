@@ -7,6 +7,8 @@ import com.example.springboot.service.RepairService;
 import org.springframework.web.bind.annotation.*;
 
 import javax.annotation.Resource;
+import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/repair")
@@ -97,5 +99,62 @@ public class RepairController {
         } else {
             return Result.error("-1", "报修统计查询失败");
         }
+    }
+
+    /**
+     * 批量新增（1~20条）
+     */
+    @PostMapping("/batchAdd")
+    public Result<?> batchAdd(@RequestBody List<Repair> list) {
+        int i = repairService.batchAdd(list);
+        if (i == -2) {
+            return Result.error("-1", "提交数据不能为空");
+        } else if (i == -1) {
+            return Result.error("-1", "单次最多新增20条");
+        } else {
+            return Result.success(i);
+        }
+    }
+
+    /**
+     * 批量更新状态
+     */
+    @SuppressWarnings("unchecked")
+    @PutMapping("/batchUpdateStatus")
+    public Result<?> batchUpdateStatus(@RequestBody Map<String, Object> body) {
+        List<Integer> ids = (List<Integer>) body.get("ids");
+        String state = (String) body.get("state");
+        int i = repairService.batchUpdateStatus(ids, state);
+        return Result.success(i);
+    }
+
+    /**
+     * 按条件批量更新
+     */
+    @PutMapping("/updateByCondition")
+    public Result<?> updateByCondition(@RequestBody Map<String, Object> body) {
+        Integer dormbuildId = (Integer) body.get("dormbuildId");
+        String oldState = (String) body.get("oldState");
+        String newState = (String) body.get("newState");
+        int i = repairService.updateByCondition(dormbuildId, oldState, newState);
+        return Result.success(i);
+    }
+
+    /**
+     * 按ID列表批量删除
+     */
+    @DeleteMapping("/batchDelete")
+    public Result<?> batchDelete(@RequestBody List<Integer> ids) {
+        int i = repairService.batchDelete(ids);
+        return Result.success(i);
+    }
+
+    /**
+     * 按状态清理
+     */
+    @DeleteMapping("/clearByStatus")
+    public Result<?> clearByStatus(@RequestParam String status) {
+        int i = repairService.clearByStatus(status);
+        return Result.success(i);
     }
 }
